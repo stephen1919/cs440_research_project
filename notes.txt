@@ -1,0 +1,13 @@
+frontmatter: a block of metadata located at the top of a Markdown file that is an authoring convention that allows users to define versioning, metadata, and layout controls for documenting pages
+
+hugging face parquet: columnar storage format used by the hugging face hub to efficiently store, serve, and query large datasets
+
+GitHub SHA (Secure Hash Algorithm): a unique 40-character hexadecimal identifier (hash) that Git assigns to every commit, file, and object in a repository
+	-	a commit SHA is the cryptographic identifier for a specific snapshot of changes in a Git repository
+
+Polaris: fast open source dataframe library
+
+mlcroissant: a metadata format that enables developers to programmatically validate, create, and load machine learning datasets across various frameworks
+
+		
+	
