@@ -219,52 +219,11 @@ This paper makes the following contributions:
     labeled data, derived dataset, scripts, taxonomy, prompts, etc.$>$
 
 \end{itemize}
-
-
 \section{Background and Related Work}
 \label{sec:background}
-
-% Provide only the background needed to understand the constructs,
-% measures, or analyses in this paper.
-%
-% GitSkills already describes:
-% - the Agent Skills format;
-% - the role of SKILL.md;
-% - YAML front matter and Markdown instructions;
-% - optional scripts and reference files;
-% - standard/tool-specific locations;
-% - the construction and organization of the GitSkills dataset.
-%
-% Do not reproduce the GitSkills data-paper description here.
-%
-% Instead, focus on literature directly related to the phenomenon
-% investigated by the RQ(s).
-%
-% Depending on the study, this might include work on:
-% - reusable software-development knowledge;
-% - prompts, instructions, and context for coding agents;
-% - documentation and natural-language software artifacts;
-% - software reuse and cloning;
-% - software evolution and maintenance;
-% - repository/project characteristics;
-% - AI-generated software artifacts;
-% - security or governance of AI-assisted development.
-%
-% End the section by making clear what remains unknown and how the
-% present study differs from prior work.
-
-% ============================================================================
 \section{Research Design}
 \label{sec:design}
-
 Figure~\ref{fig:design} summarizes our research design.
-
-% Adapt the paragraph above to reflect the actual stages of the study.
-% For example:
-% selection -$>$ preprocessing -$>$ manual coding -$>$ taxonomy development
-% -$>$ LLM classification -$>$ validation -$>$ quantitative analysis.
-% The figure and text MUST use the same names for the stages.
-
 \begin{figure}[htb]
     \centering
     \includegraphics[width=\columnwidth]{Figures/research_method_v3_new.png}
@@ -273,61 +232,21 @@ Figure~\ref{fig:design} summarizes our research design.
 \end{figure}
 
 % ----------------------------------------------------------------------------
-\subsection{Data Selection and Sampling}
+\subsection{Study Design and Tools Used}
 \label{sec:data}
-
-We use the GHAW-H dataset, containting the GitHub agentic workflow histories ~\cite{ValenzuelaToledo2026GHAWH}. The paper for which these 
- from public GitHub repositories are collected is and NLBSE@ICSE 2027 paper ~\cite{ValenzuelaToledo2026GHAWH}. 
-GitSkills contains 3,797,117 occurrences of files matching \texttt{SKILL.md} across 282,200 repositories. Because the same file content can occur in multiple repositories, GitSkills groups byte-identical files by content hash, resulting in 1,877,981 distinct file contents.
-
-% -----Use \textbf for each of the following as needed------
-% Do not describe components that are not used in this study.
-% Explain WHICH PART of GitSkills is used to answer the RQ(s):
-% - GitSkills table(s)/files used;
-% - fields used;
-% - population from which the sample is constructed;
-% - unit of analysis;
-% - any GitSkills information joined across tables.
-%
-% Attention: GitSkills contains information at different levels (ARTIFACT DISTINCT CONTENTS, REPRESENTATIVE CONTENT, REPOSITORIES, SIBLING FILES..)
-
-% ----------------------------------------------------------
-% Make sure to clarify what the UNIT OF ANALYSIS is; state explicitly what one observation represents.
-% Examples:
-% "Our unit of analysis is a distinct SKILL.md content."
-% "Our unit of analysis is a SKILL.md occurrence in a repository."
-% "Our unit of analysis is a repository containing at least one skill."
-% Different RQs may require different units. If so, state the unit and sample size separately for each RQ.
-% Important: Do not use "skill" ambiguously when the analysis actually concerns occurrences, distinct contents, representatives, or repositories.
-
-% ----------------------------------------------------------
-% SAMPLE CONSTRUCTION (Filtering process)
-% Explain how the initial GitSkills population becomes the final analysis sample.
-%
-% Report, as applicable:
-% - inclusion criteria and WHY they are applied;
-% - exclusion criteria and WHY they are applied;
-% - deduplication;
-% - required fields;
-% - repository/location/language filters;
-% - handling of missing data;
-% - sampling strategy;
-% - sample-size rationale;
-% - random seed for random sampling;
-% - stratification, if applicable;
-% - additional data retrieved from GitHub or other sources.
-%
-% If manual analysis makes analysis of the full population infeasible, explain why sampling is necessary and justify the selected sample.
-%
-% If a statistically determined sample size is used, report:
-% - population size;
-% - confidence level;
-% - margin of error;
-% - formula/procedure used.
-%
-% IMPORTANT GITSKILLS DETAIL:
-% GitSkills enriches one representative occurrence for each distinct content. Sibling files and commit history associated with that representative describe that occurrence/repository and should not automatically be generalized to every occurrence sharing the same
-% content hash.
+\begin{itemize}
+\item The overall strategy for this research project was to first import the data that was given to us in the paper, instantiate them into data-frames, observe the features of those primary data frames and then try to take pieces of the proposed research questions that the paper offered (that we are answering), and then figure out how to answer each of those pieces individually. 
+\begin{itemize}
+    \item For example, the first question for question A was “what counts as “software engineering activities” that are delegated to agents?”. This would be the front-matters “safe-output” because these are outputs the workflow is allowed to create and “tool” because this specifies the tools available to the agent. Both of these front-matter fields help us find categories of work the agent is assigned to do.
+\end{itemize}
+\item Each research question was made into its own section and each of those research question sections were given subsections that were based off of the sub-questions / methods that were derived from the pieces of those research questions.
+\item Since we wanted to find sufficient target features (such as patterns found in the bodies, metrics to asses body quality, or how much a lock file version lags behind a spec file) to compare against when running our analysis protocols per subsection. We needed to merge the appropriate primary data-frames together in order to find feature correlations that would other wise not be possible if those data-frames were to be observed only separately. 
+\item In the process of “messaging” copies our primary data-frames into new and more descriptive ones, we needed to make sure that the process of merging and deciding which features would serve best as anchors for gathering the best inferences during model analysis would let our models yield descriptive and trustworthy results that have sufficient correlations.
+\begin{itemize}
+    \item For example, we had to do away with the approach of grouping primary data-frames by source markdown history id because when we used that feature as an anchor for extracting front-matters and bodies, it would prove to be insufficient because one history id can have multiple file versions. Therefore this would give inferences that are filled with errors. 
+\end{itemize}
+\item A lot of the time we needed to gather more knowledge on what certain GitHub objects were and how they were helpful to us. We utilized co-pilot and basic google searches of the definitions and/or roles that certain software objects and/or methods played in GitHub.
+\end{itemize}
 
 Table~\ref{tab:data} summarizes the construction of our analysis sample.
 
@@ -349,7 +268,9 @@ Final analysis sample & $<$N$>$ \\
 \end{tabular}
 \end{table}
 
-% If multiple RQs have substantially different samples, use separate columns or a second table rather than reporting one ambiguous final N.
+
+
+
 
 \subsection{Data Analysis}
 \label{sec:data_analysis}
@@ -422,10 +343,38 @@ Final analysis sample & $<$N$>$ \\
 %
 % Do not treat LLM classifications as ground truth without validation.
 
-% ============================================================================
 \section{Results}
 \label{sec:results}
+\subsection{Question A}
+!-3: for any given workflow snap shot assigned to any given cluster the GitHub tends to be used the most ubiquitous across clusters, the clusters show that any other tool is cluster specific. Since outputs are very cluster specific, this suggests that workflows in different groups create distinct artifacts. For trigger usage, workflow\_dispatch and schedule tend to be the most ubiquitous events that run some workflow groups, the other workflow groups run from broader trigger profiles. There tends to be 3 ubiquitous permission combinations that show up in certain workflow types, indicating the most common access needs.\\
+\\
+!-4: instructions overwhelmingly show that modification actions are emphasized the most. The results also show a strong event based structure, given that the front-matters declare triggers 99.7\% of time and the bodies mentioned a condition 88.7\% of the time. Many workflows mention the same Open-spec and agent-skill files, suggesting that those workflows are relying on a shared set of instructions. Modifications tends to be the most prominent intention with developers in this description \\
+\\
+!-5: the box plots for trigger presence and safe output presence show that when they are present there is a higher median of version counts and they are right skewed. The median version count when there is a trigger presence is about 9 or 10. The median version count when there is a safe output presence is about 10 or 11. 
 
+\subsection{Question B}
+The main defects that were present arose from three main issues: descriptions were too short, too vague, or missing key features like an action command, a safe output, or a trigger. Vague wording was the dominant problem as it accounted for 62.1\% of all workflow flags, which is clear to see when the second highest was descriptions being too short at 6.9\% of all flags.
+
+\subsection{Question C}
+
+\textbf{FOR THE FIGURES IN THIS SECTION YOU'LL NEED TO ADD THEM TO THE FIGURES DIRECTORY AND USE THEM LIKE THE EXAMPLE AT THE START UNDER RESEARCH DESIGN}\\
+\\
+
+For question C, we created two bar charts and used Matplotlib and Pandas to display the consistency between front-matter declarations and the natural language instructions by using the results from the different analyses from safe outputs, permissions, triggers and tools. \\
+\\
+For the first bar chart, we used Pandas to get the count of each of the four consistency categories: mentioned and declared, mentioned but not declared, declared but not mentioned, and neither. The counts were then converted to percentages and displayed through the bar chart. This allowed us to visualize the distributions of consistency classifications across the four analyses. \\
+
+ For the second bar chart, we calculated the percentage of references to instructions that had a respective front-matter declaration. We divided the number of times when an item was declared and mentioned by the number of times that item was mentioned. We had results of 80.3\% for safe outputs, 85.9\% for triggers, 89.0\% for tools and 98.9\% for permissions 
+ 
+\subsection{Question D}
+There appears to be no traceability among front-matter fields and lock file elements except for “on” (which matches lock elements 15.8\% of the time) and “permissions” (which matches lock elements 2.6\% of the time). It would be that most workflows fall between a 0-10\% match share bin. Overall traceability is 9.2\% since most of the workflows have little to no matched elements.\\
+\\
+78.6\% of workflow versions have a lock file that lags behind the latest spec files (the original workflow specification files that are markdown files that describe a workflows instructions and front-matter) only 21.4\% of the lock files are the same as the latest space files. There is a heavy right skewed distribution with an average lag of 4.9. The median lag is 3 and the 12 highest lags per repository range from about 7.6 to 18 lags. But these are the outliers and fortunately the right skew indicated there is usually a small amount of lag.\\
+\\
+When determining how many lock files have source markdown version id (the particular id that lets our analysis associate a lock file with a particular source workflow version) we can see that the top 15 repositories containing the most linked lock files only the top 2 are the only ones that have more than 80. The rest are less than or equal to 80. This means that most of the lock linked files are in a few repositories. Therefore it makes sense that the distribution source linked lock files that are present in repositories are only a few, meaning that there is once again a heavy right skew in the distribution. The average number of these files present in these repositories is just 10.5 and the median is 3.0. However the bell curve that can be drawn serves more as a reference since the histogram distribution demonstrates an overwhelming right skew. 
+
+\subsection{Question E}
+The main findings of this section come from the analysis of 2,216 transitions between consecutive ranked versions of the files in the studied repos and examining how the front-matter and lock content changed between versions. In the transitions front-matter changed 81.5\% of the time, and lock content changed 86.9\%. Changes to front-matter and lock content frequently did so together at 79\% of the time. The average “body change” score was also lower on average when front-matter and lock content changed than when they did not. 
 % Organize the Results around the RQ, not around analysis techniques.
 % Start with the result, not with another description of the method.
 % Remember what is the RQ about
@@ -475,6 +424,7 @@ Final analysis sample & $<$N$>$ \\
 \textbf{Main findings.}
 $<$Give a concise, evidence-based answer to the research question, connected to the related topic stated in the challenge paper. Report the main findings, not the method.$>$
 }
+
 ============================================================================
 \section{Discussion}
 \label{sec:discussion}
