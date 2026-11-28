@@ -1,0 +1,703 @@
+\documentclass[10pt,conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    \normalfont B\kern-0.5em{\scshape i\kern-0.25em b}\kern-0.8em\TeX}}}
+    
+\newcommand{\boldification}[1]{\ifdraft\indent ** \textbf{#1}** \\ \indent\else\relax\fi}
+\newif\ifdraft
+\drafttrue
+
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage{soul}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{multibib}
+\usepackage{hhline}
+\usepackage{xcolor}
+\usepackage[compatibility=false]{caption}
+\usepackage{colortbl}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{makecell}
+\usepackage{textgreek}
+\usepackage{siunitx}
+\usepackage{stfloats}
+\usepackage{tablefootnote}
+\usepackage{bookmark}
+\usepackage{textcomp}
+\usepackage{microtype}
+\usepackage{etoolbox}
+\usepackage{enumitem} 
+\usepackage{url}
+\usepackage{ragged2e}
+
+\newcolumntype{Y}{$>${\centering\arraybackslash}X}
+
+\author{\IEEEauthorblockN{Template}}
+
+\newcolumntype{P}[1]{$>${\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{$>${\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+
+\newcommand{\MyBox}[1]{%
+\vspace{3mm}\noindent
+\framebox[\columnwidth][c]{%
+\parbox[b]{0.95\columnwidth}{#1}}%
+\vspace{3mm}}
+
+\begin{document}
+
+\title{Title}
+
+\author{\IEEEauthorblockN{Anonymous}}
+
+\maketitle
+
+% ABSTRACT STRUCTURE:
+%
+% 1. Context + why the problem matters             [1--2 sentences]
+% 2. Specific knowledge gap                        [1 sentence]
+% 3. What this study investigates                  [1 sentence]
+% 4. GitSkills sample + main analysis              [1--2 sentences]
+% 5. Main findings                                 [2--4 sentences]
+% 6. Main implication                              [1 sentence]
+
+
+\begin{abstract}
+
+% CONTEXT
+% Start with 1--2 sentences introducing the software engineering phenomenon studied and why it matters.
+Since there antigenic workflows have now been incorporated as a part of the software development process~\cite{ValenzuelaToledo2027GHAWH}, we need to measure its effectiveness in helping software developers achieve their intentions. Understanding how to improve this tool could be a stepping stone in the continued development of agents effectiveness in software engineering as a whole.
+% Do not start by describing GitSkills.
+% Example structure:
+% $<$Phenomenon/practice$>$ is becoming increasingly important in $<$software engineering context$>$. $<$Explain why this matters for the particular problem studied in this paper.$>$
+
+% PROBLEM / GAP
+% State what we still do not know.
+% Be specific. The gap should correspond directly to the RQ.
+% Examples of useful structures:
+% "However, little is known about..."
+% "Despite ..., we lack empirical evidence on..."
+% "It remains unclear whether/how..."
+% Avoid generic statements such as:
+% "There is still much to learn about agent skills."
+As of the time this paper was written, this tool is still very new, being only released in February of 2026~\cite{ValenzuelaToledo2027GHAWH}. And the GHAW-H dataset that is being used as the bedrock for our statistical findings in this study only pulls from 262 repositories~\cite{ValenzuelaToledo2026GHAWH}, meaning that future analysis on more data will need to be carried out for more definitive and long-term patterns. This paper serves to collect sufficient starting point inferences to measure how these workflows are aiding in the first software developers that are using this tool. Some of the first inferences that needs to be addressed is the traceability of original developer instructions to lock-file elements, translation of developer intent to what actions that agent will carry out, and the configuration consistency of the instructions for multiple workflow versions~\cite{ValenzuelaToledo2027GHAWH}. 
+
+% OBJECTIVE
+% State what this study investigates.
+% Example structure:
+% "In this study, we investigate $<$specific goal$>$."
+That is what this paper is for. In this study, we investigate all of the proposed research questions proposed in the workshop paper that discussed the dataset we are working with~\cite{ValenzuelaToledo2027GHAWH}.
+
+% DATA AND METHOD
+% Quickly state that the study uses GitSkills and report the ACTUAL data analyzed, not only the size of the complete GitSkills dataset.
+%
+Since the dataset offers multiple features that are deliminated between 5 different Hugging-face API calls~\cite{ValenzuelaToledo2026GHAWH} (and then instantiated into Pandas Data-frames by our team). We made decisions on what features to center other feature correlations on in pursuit of measuring front-matters, bodies, and lock file elements throughout their respective workflow histories, specific versions, and repositories that these files belonged to when it proved to be critical to our inferences.
+% Include:
+% - the relevant GitSkills data/subset;
+% - final sample size;
+% - what the N represents;
+% - the main analytical approach.
+%
+% Example structure:
+% "Using the GitSkills dataset, we analyze $<$N$>$ $<$unit of analysis$>$
+% from $<$N repositories, if relevant$>$ to $<$main analytical procedure$>$."
+%
+Because we felt that lock files were critical to almost all of our analysis, we decided to only base our findings on repository files that contain only observed lock files. This will determine sample sizes for each of the statistical analysis that we run. The main analytical approaches will include natural language processing of the front-matters and bodies and less often lock-file elements into embeddings, several methods for sorting and categorizing those embeddings into distributions, buckets, comparisons, and rankings that tell the statistical story of our data.
+
+% Depending on the study, briefly mention:
+% - manual qualitative analysis/taxonomy development;
+% - statistical analysis/modeling;
+% - repository mining;
+% - comparison between groups;
+% - LLM-assisted classification + human validation.
+%
+% Do not describe filtering or implementation details in the abstract.
+The manual taxonomy primarily took place in the data wrangling of the features in the instantiated GHAW-H data-frames. Deciding the correct analysis method was hevily dependent on what features we centered them around. For example we wanted to match key words that indicate artifacts, circumstances, and actions from the body against the actual web pages of the repositories that were are part of the GHAW-H dataset~\cite{ValenzuelaToledo2026GHAWH} in order to identify which files were mentioned in the bodies. This was the only case where we needed repository mining. Most of the comparisons that we run have the intent of demonstrating a ranking or distribution of groups that indicate how often a feature and/or usful metric that indicates a quntity, tractability, and/or distance, is measured against a temporal, numerical, and or usful constraint metric and/or feature. 
+% RESULTS
+% Give the main empirical findings.
+% This should normally be the largest part of the abstract.
+% Report concrete results rather than:
+% "Our results provide several interesting insights."
+%
+The results from each of our questions provided very telling insights that often suggest improvement. To begin, frontmatter elements that appear the most often in the instruction bodies are permissions. This is usful information because it indicates the relationship between the two components of the original markdown files and this may be an important determination on what the lock-file elements may look like after compilation. It is not definitive but this might be a critical insight on how developers and give better instructions and thus a more effective workflow. We also found that bodies overwhelmingly contain action and codition key words that can either be found in or accociated to front-matter fields that are most accociated with trigger and permission fields. 
+% When useful, include:
+% - important percentages/counts;
+% - direction and magnitude of differences/relationships;
+% - principal taxonomy categories;
+% - strongest/most important patterns.
+
+% IMPLICATION
+% End with what the findings mean or enable.
+%
+% Connect the implication directly to the results.
+%
+% Depending on the study:
+% "These findings show/suggest..."
+% "Our results provide empirical evidence for..."
+% "These findings can inform..."
+%
+% Identify the relevant audience when possible:
+% developers, maintainers, AI-tool designers, researchers, etc.
+%
+% Avoid generic endings such as:
+% "Our findings have important implications for future research."
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+% Build the motivation as a short story rather than as disconnected pieces.
+%
+% CONTEXT AND PROBLEM
+% - Introduce the software-engineering phenomenon being studied.
+% - Explain only the aspects of agent skills needed to understand the problem.
+% - State what is currently difficult, unknown, or potentially problematic.
+%
+Since there antigenic workflows have now been incorporated as a part of the software development process~\cite{ValenzuelaToledo2027GHAWH}, we need to measure its effectiveness in helping software developers achieve their intentions. Understanding how to improve this tool could be a stepping stone in the continued development of agents effectiveness in software engineering as a whole. 
+
+The agent aspect skills that are need to understand this problem require knowledge of front-matters, instruction bodies, original markdowns and compiled lock-field files, distinction of the source markdown file history id feature and the source markdown file snapshot id features~\cite{ValenzuelaToledo2027GHAWH}.
+
+As of the time this paper was written, this tool is still very new, being only released in February of 2026~\cite{ValenzuelaToledo2027GHAWH}. And the GHAW-H dataset that is being used as the bedrock for our statistical findings in this study only pulls from 262 repositories~\cite{ValenzuelaToledo2026GHAWH}, meaning that future analysis on more data will need to be carried out for more definitive and long-term patterns. This paper serves to collect sufficient starting point inferences to measure how these workflows are aiding in the first software developers that are using this tool. Some of the first inferences that needs to be addressed is the traceability of original developer instructions to lock-file elements, translation of developer intent to what actions that agent will carry out, and the configuration consistency of the instructions for multiple workflow versions~\cite{ValenzuelaToledo2027GHAWH}. 
+
+% WHY IT MATTERS
+% - Explain the consequence for software engineering.
+% - Connect the problem to the specific outcome that motivates the study:
+%   development, maintenance, collaboration, reuse, security, governance,
+%   tool support, knowledge sharing, etc.
+%
+Finding inferences on the features from the workshop papers dataset~\cite{ValenzuelaToledo2026GHAWH}~\cite{ValenzuelaToledo2027GHAWH} indicates the possible are 
+% WHAT WE KNOW
+% - Briefly summarize the closest empirical evidence.
+% - Keep this focused on evidence needed to establish the gap.
+% - Do not reproduce the full Related Work section.
+%
+% GAP
+% - State exactly what remains unknown.
+% - The gap should lead directly to the RQ(s).
+%
+% WHY GITSKILLS
+% - Briefly explain why GitSkills enables this question to be investigated.
+% - Mention only the capability of the dataset that matters for this paper.
+% - Do not repeat the complete dataset description from Research Design.
+%
+% OBJECTIVE
+% - State what this paper investigates.
+
+
+We organize the study around the following research question(s):
+
+\begin{itemize}
+
+    \item \textbf{RQ1: $< research question? $>}
+
+    $<$Briefly explain why answering this question is useful and give
+    one sentence describing the high-level approach.$>$
+
+    % \item \textbf{RQ2: $<$research question?$>$}
+    %
+    % $<$Brief motivation and high-level approach.$>$
+
+\end{itemize}
+
+This paper makes the following contributions:
+
+\begin{itemize}
+
+    \item $<$Empirical contribution: the new evidence provided by the study.$>$
+
+    \item $<$Methodological contribution, if applicable: taxonomy,
+    classification approach, measures, model, etc.$>$
+
+    \item $<$Reusable contribution, if applicable: replication package,
+    labeled data, derived dataset, scripts, taxonomy, prompts, etc.$>$
+
+\end{itemize}
+
+
+\section{Background and Related Work}
+\label{sec:background}
+
+% Provide only the background needed to understand the constructs,
+% measures, or analyses in this paper.
+%
+% GitSkills already describes:
+% - the Agent Skills format;
+% - the role of SKILL.md;
+% - YAML front matter and Markdown instructions;
+% - optional scripts and reference files;
+% - standard/tool-specific locations;
+% - the construction and organization of the GitSkills dataset.
+%
+% Do not reproduce the GitSkills data-paper description here.
+%
+% Instead, focus on literature directly related to the phenomenon
+% investigated by the RQ(s).
+%
+% Depending on the study, this might include work on:
+% - reusable software-development knowledge;
+% - prompts, instructions, and context for coding agents;
+% - documentation and natural-language software artifacts;
+% - software reuse and cloning;
+% - software evolution and maintenance;
+% - repository/project characteristics;
+% - AI-generated software artifacts;
+% - security or governance of AI-assisted development.
+%
+% End the section by making clear what remains unknown and how the
+% present study differs from prior work.
+
+% ============================================================================
+\section{Research Design}
+\label{sec:design}
+
+Figure~\ref{fig:design} summarizes our research design.
+
+% Adapt the paragraph above to reflect the actual stages of the study.
+% For example:
+% selection -$>$ preprocessing -$>$ manual coding -$>$ taxonomy development
+% -$>$ LLM classification -$>$ validation -$>$ quantitative analysis.
+% The figure and text MUST use the same names for the stages.
+
+\begin{figure}[htb]
+    \centering
+    \includegraphics[width=\columnwidth]{Figures/research_method_v3_new.png}
+    \caption{Overview of the research design (Example).}
+    \label{fig:design}
+\end{figure}
+
+% ----------------------------------------------------------------------------
+\subsection{Data Selection and Sampling}
+\label{sec:data}
+
+We use the GitSkills dataset~\cite{destefanis2027gitskills},
+collected from public GitHub repositories in July 2026. GitSkills contains 3,797,117 occurrences of files matching \texttt{SKILL.md} across 282,200 repositories. Because the same file content can occur in multiple repositories, GitSkills groups byte-identical files by content hash, resulting in 1,877,981 distinct file contents.
+
+% -----Use \textbf for each of the following as needed------
+% Do not describe components that are not used in this study.
+% Explain WHICH PART of GitSkills is used to answer the RQ(s):
+% - GitSkills table(s)/files used;
+% - fields used;
+% - population from which the sample is constructed;
+% - unit of analysis;
+% - any GitSkills information joined across tables.
+%
+% Attention: GitSkills contains information at different levels (ARTIFACT DISTINCT CONTENTS, REPRESENTATIVE CONTENT, REPOSITORIES, SIBLING FILES..)
+
+% ----------------------------------------------------------
+% Make sure to clarify what the UNIT OF ANALYSIS is; state explicitly what one observation represents.
+% Examples:
+% "Our unit of analysis is a distinct SKILL.md content."
+% "Our unit of analysis is a SKILL.md occurrence in a repository."
+% "Our unit of analysis is a repository containing at least one skill."
+% Different RQs may require different units. If so, state the unit and sample size separately for each RQ.
+% Important: Do not use "skill" ambiguously when the analysis actually concerns occurrences, distinct contents, representatives, or repositories.
+
+% ----------------------------------------------------------
+% SAMPLE CONSTRUCTION (Filtering process)
+% Explain how the initial GitSkills population becomes the final analysis sample.
+%
+% Report, as applicable:
+% - inclusion criteria and WHY they are applied;
+% - exclusion criteria and WHY they are applied;
+% - deduplication;
+% - required fields;
+% - repository/location/language filters;
+% - handling of missing data;
+% - sampling strategy;
+% - sample-size rationale;
+% - random seed for random sampling;
+% - stratification, if applicable;
+% - additional data retrieved from GitHub or other sources.
+%
+% If manual analysis makes analysis of the full population infeasible, explain why sampling is necessary and justify the selected sample.
+%
+% If a statistically determined sample size is used, report:
+% - population size;
+% - confidence level;
+% - margin of error;
+% - formula/procedure used.
+%
+% IMPORTANT GITSKILLS DETAIL:
+% GitSkills enriches one representative occurrence for each distinct content. Sibling files and commit history associated with that representative describe that occurrence/repository and should not automatically be generalized to every occurrence sharing the same
+% content hash.
+
+Table~\ref{tab:data} summarizes the construction of our analysis sample.
+
+\begin{table}[htb]
+\centering
+\caption{Construction of the analysis sample.}
+\label{tab:data}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Data selection step} & \textbf{N} \\
+\midrule
+Initial $<$unit$>$ & $<$N$>$ \\
+After $<$filtering step 1$>$ & $<$N$>$ \\
+After $<$filtering step 2$>$ & $<$N$>$ \\
+$<$Sample selected for manual analysis$>$ & $<$N$>$ \\
+Final analysis sample & $<$N$>$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% If multiple RQs have substantially different samples, use separate columns or a second table rather than reporting one ambiguous final N.
+
+\subsection{Data Analysis}
+\label{sec:data_analysis}
+
+% Explain HOW the RQ is answered.
+% Begin with a short overview:
+% "To answer RQ, we analyze $<$N$>$ $<$units$>$ and $<$describe the analysis in one sentence$>$."
+% Then provide enough information to reproduce the analysis.
+
+% --- FOR QUANTITATIVE ANALYSIS ----------------------------
+%
+% Report:
+% - variables and operational definitions;
+% - how each measure is calculated;
+% - descriptive statistics;
+% - statistical tests/models and why they fit the RQ/data;
+% - assumptions and diagnostics, when applicable;
+% - effect sizes;
+% - confidence intervals;
+% - multiple-comparison correction, when applicable;
+% - treatment of repeated observations from repositories/users;
+% - robustness or sensitivity analyses, when applicable.
+%
+% Do not report only p-values. Report the magnitude/direction of effects.
+
+
+% --- FOR QUALITATIVE ANALYSIS / TAXONOMY DEVELOPMENT ------
+%
+% Report:
+% - artifact being coded;
+% - information visible to coders;
+% - whether coding is inductive, deductive, or hybrid;
+% - source of an initial taxonomy/codebook, if applicable;
+% - how categories are created/refined;
+% - number of coders;
+% - coder expertise, when relevant;
+% - pilot/calibration procedure;
+% - independent vs. collaborative coding;
+% - agreement measure, if used;
+% - disagreement-resolution procedure;
+% - whether multiple categories may be assigned;
+% - treatment of ambiguous/unclassifiable cases.
+%
+% If the taxonomy is an important contribution, provide a table with:
+% category | definition
+% and optionally examples if space permits.
+
+
+% --- FOR LLM-ASSISTED ANALYSIS ---------------------------------------------
+%
+% Describe the LLM as part of the analytical procedure it supports.
+% Make clear what humans did and what the model did.
+%
+% Report:
+% - purpose of using the LLM;
+% - exact classification/extraction task;
+% - model and version;
+% - input provided to the model;
+% - prompt and codebook;
+% - output format;
+% - temperature/other relevant parameters, when controlled;
+% - human-labeled development/validation sample;
+% - whether validation data were separate from prompt-development data;
+% - evaluation metrics (e.g., accuracy, precision, recall, F1, kappa);
+% - prompt/model refinement procedure;
+% - treatment of uncertain or incorrect classifications;
+% - whether any categories were excluded because performance was inadequate;
+% - final division of human and LLM work;
+% - prompts/scripts released in the replication package.
+%
+% Do not treat LLM classifications as ground truth without validation.
+
+% ============================================================================
+\section{Results}
+\label{sec:results}
+
+% Organize the Results around the RQ, not around analysis techniques.
+% Start with the result, not with another description of the method.
+% Remember what is the RQ about
+% -$>$ main descriptive result
+% -$>$ supporting quantitative/qualitative evidence
+% -$>$ statistical evidence, if applicable
+% -$>$ direct answer to the RQ.
+%
+% Important! Keep interpretation that goes substantially beyond the evidence for the Discussion.
+
+% Report:
+% - N analyzed and what N represents, if it differs from the main sample;
+% - main distribution/pattern/difference;
+% - relevant counts AND percentages;
+% - uncertainty/statistical evidence where appropriate;
+% - effect size where comparisons are made;
+% - representative qualitative evidence where useful.
+%
+% Every percentage should have a clear denominator.
+%
+% For taxonomy results:
+% - define the categories before interpreting them;
+% - report category frequencies;
+% - indicate whether categories overlap;
+% - avoid implying mutually exclusive categories if multiple coding was allowed.
+%
+% For statistical results:
+% - report direction and magnitude;
+% - report confidence intervals/effect sizes;
+% - report p-values as supporting evidence rather than the finding itself.
+
+
+% Use figures/tables for information that is difficult to understand in prose.
+%
+% Example:
+%
+% Table~\ref{tab:rq1} summarizes $<$what the table actually shows$>$.
+%
+% \begin{table}[htb]
+% \centering
+% \caption{$<$Meaningful description of what is reported, not ``RQ1 results.''$>$}
+% \label{tab:rq1}
+% ...
+% \end{table}
+
+\MyBox{
+\textbf{Main findings.}
+$<$Give a concise, evidence-based answer to the research question, connected to the related topic stated in the challenge paper. Report the main findings, not the method.$>$
+}
+============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+% A standalone Discussion is useful when the results need interpretation.
+% It can be shortened or integrated with Results in a very compact paper.
+%
+% Do NOT summarize each RQ again.
+%
+% Instead, identify the most important findings across the RQs and ask:
+%
+% - What do these findings mean?
+% - What was expected or unexpected?
+% - How do they relate to previous empirical evidence?
+% - What new understanding do they provide?
+% - What should researchers, developers, tool builders, or maintainers
+%   do differently because of the findings?
+%
+% Separate evidence from speculation.
+% Do not claim motivations or causal explanations from repository traces
+% unless the research design supports those claims.
+
+
+\subsection{Interpretation of the Findings}
+
+% Discuss 2--3 findings that deserve interpretation.
+%
+% For each:
+% 1. state the finding briefly;
+% 2. relate it to prior literature or expectations;
+% 3. explain the plausible meaning;
+% 4. make clear when an explanation is only a hypothesis.
+
+
+\subsection{Implications}
+
+% Use audience-specific paragraphs/subsections only when the findings
+% genuinely support different implications.
+%
+% Possible audiences:
+% - developers using or authoring skills;
+% - maintainers;
+% - AI coding-tool developers;
+% - researchers;
+% - organizations/governance bodies.
+%
+% For each implication:
+% finding -$>$ why it matters -$>$ concrete implication.
+%
+% Avoid generic statements such as "developers should be aware."
+
+
+% Optional:
+%
+% \subsection{Implications for Developers and Maintainers}
+% ...
+%
+% \subsection{Implications for Tool Builders}
+% ...
+%
+% \subsection{Implications for Researchers}
+% ...
+
+
+
+% ============================================================================
+\section{Threats to Validity}
+\label{sec:threats}
+
+% Keep this section specific to the actual study.
+% Do not list generic threats that do not affect the conclusions.
+%
+% A useful structure is Construct / Internal / External /
+% Conclusion Validity, but use only categories that are relevant.
+
+
+\textbf{Construct validity.}
+% Does the operationalization really measure the concept in the RQ?
+%
+% Possible examples:
+% - using file content/path/repository metadata as proxies;
+% - limitations of a taxonomy;
+% - byte-identical content vs. semantically equivalent skills;
+% - repository characteristics used as proxies for project context;
+% - limitations of automated/LLM classifications.
+%
+% Explain both the threat AND what was done to mitigate it.
+
+
+\textbf{Internal validity.}
+% Could data-processing or classification decisions explain the findings?
+%
+% Possible examples:
+% - sampling choices;
+% - missing fields;
+% - manual coding subjectivity;
+% - LLM classification errors;
+% - GitHub augmentation failures;
+% - representative-occurrence enrichment.
+%
+% Report mitigation: independent coding, validation, sensitivity analysis,
+% manual inspection, etc.
+
+
+\textbf{External validity.}
+% State precisely what population the results can and cannot represent.
+%
+% GitSkills-specific considerations may include:
+% - public GitHub repositories only;
+% - GitHub Code Search coverage;
+% - default-branch indexing;
+% - file-size/indexing restrictions;
+% - fork indexing rules;
+% - recently active/indexed repositories;
+% - GitSkills represents a lower bound on the population of agent skills;
+% - findings may not generalize to private/industrial repositories;
+% - the Agent Skills ecosystem is rapidly evolving.
+%
+% Do not claim "GitHub developers" generally if the sampling frame
+% supports only the GitSkills population.
+
+
+\textbf{Conclusion validity.}
+% Relevant mainly for quantitative inference.
+%
+% Consider:
+% - sample size/statistical power;
+% - multiple comparisons;
+% - model assumptions;
+% - clustered observations;
+% - imbalance across categories;
+% - uncertainty around estimated effects.
+
+
+
+% ============================================================================
+\section{Ethical Considerations}
+\label{sec:ethics}
+
+% Include when relevant to the study and/or required by the venue.
+%
+% GitSkills is derived from public GitHub repositories, but public
+% availability does not remove ethical responsibilities.
+%
+% Report, as applicable:
+% - that the study uses public repository data;
+% - whether analysis is at aggregate level;
+% - whether usernames or identifiable examples are reported;
+% - how quotations/examples are handled;
+% - whether additional GitHub data were collected;
+% - whether developer identities are necessary for the analysis.
+%
+% Follow the anonymization/privacy decisions appropriate for the study.
+%
+% Do not simply state "the data are public, therefore there are no
+% ethical concerns."
+
+
+
+% ============================================================================
+\section{Replication Package}
+\label{sec:replication}
+
+% Keep this short, but make reproducibility concrete.
+%
+% State what is available and where.
+%
+% Depending on the study, release:
+% - data-selection/filtering scripts;
+% - identifiers for the analyzed GitSkills records;
+% - derived variables;
+% - statistical-analysis scripts/notebooks;
+% - manual coding codebook;
+% - labeled sample;
+% - final taxonomy;
+% - LLM prompts;
+% - model/version and parameters;
+% - validation data and evaluation scripts;
+% - figures/tables generation scripts.
+%
+% Do not redistribute data in a way that conflicts with GitSkills'
+% distribution or privacy decisions.
+%
+% Example:
+%
+% The replication package contains the scripts used to construct the
+% analysis sample from GitSkills, the derived data used in our analyses,
+% and the scripts required to reproduce the tables and figures reported
+% in this paper. $<$For qualitative/LLM studies, add codebook, labels,
+% prompts, and validation material.$>$ The package is available at
+% \url{$<$anonymous URL$>$}.
+
+
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+% Keep the conclusion short.
+%
+% Paragraph 1:
+% - remind the reader of the problem/objective;
+% - state what data were analyzed at a high level;
+% - give the 1--3 principal findings.
+%
+% Paragraph 2, if space permits:
+% - state the main implication;
+% - identify one or two concrete directions enabled by the findings.
+%
+% Do not:
+% - repeat the Introduction;
+% - introduce new results;
+% - list every numerical result again;
+% - make claims broader than the analyzed GitSkills population.
+
+
+% Optional if substantive:
+%
+% \subsection*{Future Work}
+%
+% Future work should follow from limitations or findings, rather than
+% being a generic list of possible studies.
+
+
+
+\bibliographystyle{IEEEtranN}
+\bibliography{References}
+
+
+\end{document}
