@@ -65,12 +65,12 @@
 % 4. GitSkills sample + main analysis              [1--2 sentences]
 % 5. Main findings                                 [2--4 sentences]
 % 6. Main implication                              [1 sentence]
-
-
+%% ------------------------------------------------------
 \begin{abstract}
 
 % CONTEXT
 % Start with 1--2 sentences introducing the software engineering phenomenon studied and why it matters.
+Since there antigenic workflows have now been incorporated as a part of the software development process~\cite{ValenzuelaToledo2027GHAWH}, we need to measure its effectiveness in helping software developers achieve their intentions. Understanding how to improve this tool could be a stepping stone in continued development in the effectiveness of agentic applications, such as this one (or other similar agentic workflow app), in software engineering as a whole.\\
 % Do not start by describing GitSkills.
 % Example structure:
 % $<$Phenomenon/practice$>$ is becoming increasingly important in $<$software engineering context$>$. $<$Explain why this matters for the particular problem studied in this paper.$>$
@@ -84,15 +84,18 @@
 % "It remains unclear whether/how..."
 % Avoid generic statements such as:
 % "There is still much to learn about agent skills."
+As of the time this paper was written, this tool is still very new, being only released in February of 2026~\cite{ValenzuelaToledo2027GHAWH}. And the GHAW-H dataset that is being used as the bedrock for our statistical findings in this study only pulls from 262 repositories~\cite{ValenzuelaToledo2026GHAWH}, meaning that future analysis on more data will need to be carried out for more definitive and long-term patterns. This paper serves to collect sufficient starting point inferences to measure how these workflows are aiding in the first software developers that are using this tool. Some of the first inferences that needs to be addressed is the traceability of original developer instructions to lock-file elements, translation of developer intent to what actions that agent will carry out, and the configuration consistency of the instructions for multiple workflow versions~\cite{ValenzuelaToledo2027GHAWH}. \\
 
 % OBJECTIVE
 % State what this study investigates.
 % Example structure:
 % "In this study, we investigate $<$specific goal$>$."
+That is what this paper is for. In this study, we investigate all of the proposed research questions proposed in the workshop paper that discussed the dataset we are working with~\cite{ValenzuelaToledo2027GHAWH}. \\
 
 % DATA AND METHOD
 % Quickly state that the study uses GitSkills and report the ACTUAL data analyzed, not only the size of the complete GitSkills dataset.
 %
+Since the dataset offers multiple features that are deliminated between 5 different Hugging-face API calls~\cite{ValenzuelaToledo2026GHAWH} (and then instantiated into Pandas Data-frames by our team). We made decisions on what features to center other feature correlations on in pursuit of measuring front-matters, bodies, and lock file elements throughout their respective workflow histories, specific versions, and repositories that these files belonged to when it proved to be critical to our inferences.\\
 % Include:
 % - the relevant GitSkills data/subset;
 % - final sample size;
@@ -103,6 +106,9 @@
 % "Using the GitSkills dataset, we analyze $<$N$>$ $<$unit of analysis$>$
 % from $<$N repositories, if relevant$>$ to $<$main analytical procedure$>$."
 %
+
+Because we felt that lock files were critical to almost all of our analysis, we decided to only base our findings on repository files that contain only observed lock files. This will determine sample sizes for each of the statistical analysis that we run. The main analytical approaches will include natural language processing of the front-matters and bodies and less often lock-file elements into embeddings, several methods for sorting and categorizing those embeddings into distributions, buckets, comparisons, and rankings that tell the statistical story of our data.\\
+
 % Depending on the study, briefly mention:
 % - manual qualitative analysis/taxonomy development;
 % - statistical analysis/modeling;
@@ -111,19 +117,24 @@
 % - LLM-assisted classification + human validation.
 %
 % Do not describe filtering or implementation details in the abstract.
+The manual taxonomy primarily took place in the data wrangling of the features in the instantiated GHAW-H data-frames. Deciding the correct analysis method was hevily dependent on what features we centered them around. For example we wanted to match key words that indicate artifacts, circumstances, and actions from the body against the actual web pages of the repositories that were are part of the GHAW-H dataset~\cite{ValenzuelaToledo2026GHAWH} in order to identify which files were mentioned in the bodies. This was the only case where we needed repository mining. Most of the comparisons that we run have the intent of demonstrating a ranking or distribution of groups that indicate how often a feature and/or usful metric that indicates a quntity, tractability, and/or distance, is measured against a temporal, numerical, and or usful constraint metric and/or feature. These principal taxonomy categories will be discussed later in {Section 3, Research Design: A. Study Design and Tools Used}. 
 
+For almost all of the code we wrote, we used VSCode's Co-Pilot to help us quickly develop the data wrangling, workshop paper subsections~\cite{ValenzuelaToledo2026GHAWH} and the visuals that explain our statistical inferences. The feature relationships found in the these Hugging Face DataFrames was the primary indicators of what statistical analysis would be run for each of our research question subsections.  \\
 % RESULTS
 % Give the main empirical findings.
 % This should normally be the largest part of the abstract.
 % Report concrete results rather than:
 % "Our results provide several interesting insights."
 %
+\indent The results from each of our questions provided very telling insights that often suggest improvement. To begin, frontmatter elements that appear the most often in the instruction bodies are permissions. This is usful information because it indicates the relationship between the two components of the original markdown files and this may be an important determination on what the lock-file elements may look like after compilation. It is not definitive but this might be a critical insight on how developers and give better instructions and thus a more effective workflow. We also found that bodies overwhelmingly contain action and codition key words that can either be found in or accociated to front-matter fields that are most accociated with trigger and permission fields. 
 % When useful, include:
 % - important percentages/counts;
 % - direction and magnitude of differences/relationships;
 % - principal taxonomy categories;
 % - strongest/most important patterns.
+ The principal taxonomy categories being analyzed for each of the research questions being explored in the workshop paper~\cite{ValenzuelaToledo2026GHAWH} include presence of distinct activity and action types and artifacts found in the workflows, specific types of defects, elements that are declared in the frontmatter, and pre and post compile tracibility, and how how workflow patterns evolve over time. 
 
+Overall, the results of our findings implicate many extremes and heavy skews given our chosen taxonomy categories, indicating that more data needs to be observed for this GHAW-H tool. These statistical findings will be later elaborated on later in the paper and reveal to the reader why more use by agentic workflow and developer data is needed. Otherwise this paper will be very confusing and frustrating. 
 % IMPLICATION
 % End with what the findings mean or enable.
 %
@@ -140,20 +151,26 @@
 % Avoid generic endings such as:
 % "Our findings have important implications for future research."
 \end{abstract}
+%% ------------------------------------------------------
 
+%% ------------------------------------------------------
 \section{Introduction}
 \label{sec:introduction}
 
 % Build the motivation as a short story rather than as disconnected pieces.
 %
-% CONTEXT AND PROBLEM
+CONTEXT AND PROBLEM
 % - Introduce the software-engineering phenomenon being studied.
+The software-engineering phenomenon that is being studied is this paper is how developers manage, manipulate and observe and/or directly manipulate the evolution of agentic workflows. 
 % - Explain only the aspects of agent skills needed to understand the problem.
+Reader, please read the entire workshop paper we are constantly mentioning. There will be a lot of uniqueue phrasing and specific descriptions of the names of the files that the agent is dealing with, the components of those files, and only a brief description of the behavior of many of the critical features found in the dataset that we are working with   what we mean when we mention "primary DataFrames" or "HuggingFace DataFrames" since these are describing the same thing. 
 % - State what is currently difficult, unknown, or potentially problematic.
 %
+What remains problematic, even after our analysis, is the fact that we need more repository data to determine more comprehensive results for some of our findings. The reader should treat this papers findings as what is seen from this tool in it's beginning stages, and what early fixes can be applied for future development. 
 % WHY IT MATTERS
 % - Explain the consequence for software engineering.
 % - Connect the problem to the specific outcome that motivates the study:
+As mentioned earlier, continued development in the effectiveness of this agentic applicaiton and other applicaitons like the one, can greatly aid software-engineers in their development speed and effectivness. The effectivness of our chosen principal taxonomy categories of each answer to the workshop paper's~\cite{ValenzuelaToledo2026GHAWH} proposed research questions tell the reader how effective this agentic worflow tool\cite{ValenzuelaToledo2026GHAWH} could be given its early and limited number of use cases.
 %   development, maintenance, collaboration, reuse, security, governance,
 %   tool support, knowledge sharing, etc.
 %
@@ -162,10 +179,12 @@
 % - Keep this focused on evidence needed to establish the gap.
 % - Do not reproduce the full Related Work section.
 %
+
 % GAP
 % - State exactly what remains unknown.
 % - The gap should lead directly to the RQ(s).
 %
+
 % WHY GITSKILLS
 % - Briefly explain why GitSkills enables this question to be investigated.
 % - Mention only the capability of the dataset that matters for this paper.
@@ -175,7 +194,7 @@
 % - State what this paper investigates.
 
 
-We organize the study around the following research question(s):
+These are the proposed research questions from the workshop paper~\cite{ValenzuelaToledo2026GHAWH} that we base our study around:
 
 \begin{itemize}
 
@@ -210,7 +229,7 @@ This paper makes the following contributions:
 
 \begin{itemize}
 
-    \item $<$Empirical contribution: the new evidence provided by the study.$>$
+    \item $<$Our evidence suggests that $>$
 
     \item $<$Methodological contribution, if applicable: taxonomy,
     classification approach, measures, model, etc.$>$
@@ -219,24 +238,28 @@ This paper makes the following contributions:
     labeled data, derived dataset, scripts, taxonomy, prompts, etc.$>$
 
 \end{itemize}
+%% ------------------------------------------------------
 \section{Background and Related Work}
 \label{sec:background}
 
 We use GHAW-H dataset~\cite{ValenzuelaToledo2026GHAWH} that was described in the workshop paper~\cite{ValenzuelaToledo2027GHAWH}.
 
+%% ------------------------------------------------------
 \section{Research Design}
 
 % ----------------------------------------------------------------------------
 \subsection{Study Design and Tools Used}
 \label{sec:data}
+
+Here is the architecture and tools that we used to create the subsections of the proposed research questions~\cite{ValenzuelaToledo2026GHAWH} and how we constructed our primary data-frames~\cite{ValenzuelaToledo2027GHAWH} and additional data-frames. 
+
+The main units of analysis for each research question is the workflow snapshots (to determine file counts), workflow version snapshots, and  source markdown file snapshots. These are from the primary data-frames. The other units of analysis include individual rows per workflow version and configuration item (most importaintly contained in a data-frame called ${row\_\\per\_\\unified\_\\workflow_instruction_version_snapshot}$), compiled lock file elements for tracibility, lock file snapshots to measure lag, repo name for coverage (most importaintly contained in a data-frame called ${compiled\_\\rpuwivs}$), rows per workflow version and configuration element, and finally, curated workflow transitions. inside of each workflow history.
 \begin{itemize}
-\item The overall strategy for this research project was to first import the data that was given to us in the paper, instantiate them into data-frames, observe the features of those primary data frames and then try to take pieces of the proposed research questions that the paper~\cite{ValenzuelaToledo2027GHAWH} offered (that we are answering), and then figure out how to answer each of those pieces individually. 
-\begin{itemize}
-    \item For example, the first question for question A was “what counts as “software engineering activities” that are delegated to agents?”. This would be the front-matters “safe-output” because these are outputs the workflow is allowed to create and “tool” because this specifies the tools available to the agent. Both of these front-matter fields help us find categories of work the agent is assigned to do.
-\end{itemize}
+\item For example, the first question for question A was “what counts as “software engineering activities” that are delegated to agents?”. This would be the front-matters “safe-output” because these are outputs the workflow is allowed to create and “tool” because this specifies the tools available to the agent. Both of these front-matter fields help us find categories of work the agent is assigned to do.
 \item Each research question was made into its own section and each of those research question sections were given subsections that were based off of the sub-questions / methods that were derived from the pieces of those research questions.
-\item Since we wanted to find sufficient target features (such as patterns found in the bodies, metrics to asses body quality, or how much a lock file version lags behind a spec file) to compare against when running our analysis protocols per subsection. We needed to merge the appropriate primary data-frames together in order to find feature correlations that would other wise not be possible if those data-frames were to be observed only separately. 
+\item Since we wanted to find sufficient target features (such as patterns found in the bodies, metrics to asses body quality, or how much a lock file version lags behind a spec file) to compare against when running our analysis protocols per subsection. We needed to data wrangle the appropriate primary data-frames together in order to find feature correlations that would other wise not be possible if those data-frames were to be observed only separately. 
 \item In the process of “messaging” copies our primary data-frames into new and more descriptive ones, we needed to make sure that the process of merging and deciding which features would serve best as anchors for gathering the best inferences during model analysis would let our models yield descriptive and trustworthy results that have sufficient correlations.
+\end{itemize}
 \begin{itemize}
     \item For example, we had to do away with the approach of grouping primary data-frames by source markdown history id because when we used that feature as an anchor for extracting front-matters and bodies, it would prove to be insufficient because one history id can have multiple file versions. Therefore this would give inferences that are filled with errors. 
 \end{itemize}
@@ -318,8 +341,9 @@ We use GHAW-H dataset~\cite{ValenzuelaToledo2026GHAWH} that was described in the
 %
 % Do not treat LLM classifications as ground truth without validation.
 
+%% ------------------------------------------------------
 \section{Results}
-First dedicated a cell to functions that would be very useful to the subsections of the questions sections such as:
+First, we create a cell dedicated to functions that are very useful for each research questions subsection cells:
 \begin{itemize}
     \item A function to extract front-matter fields.
     \item A function to compare regex patterns to text bodies in order to find matches of those patterns in said text bodies.
@@ -328,7 +352,7 @@ First dedicated a cell to functions that would be very useful to the subsections
 \end{itemize}
 \label{sec:results}
 \subsection{Question A}
-For any given workflow snap shot assigned to any given cluster the GitHub tends to be used the most ubiquitous across clusters, the clusters show that any other tool is cluster specific. Since outputs are very cluster specific, this suggests that workflows in different groups create distinct artifacts. For trigger usage, workflow\_dispatch and schedule tend to be the most ubiquitous events that run some workflow groups, the other workflow groups run from broader trigger profiles. There tends to be 3 ubiquitous permission combinations that show up in certain workflow types, indicating the most common access needs.\\
+For any given workflow snap shot assigned to any given cluster, GitHub tends to be used the most ubiquitous across clusters, the clusters show that any other tool is cluster specific. Since outputs are very cluster specific, this suggests that workflows in different groups create distinct artifacts. For trigger usage, workflow\_dispatch and schedule tend to be the most ubiquitous events that run some workflow groups, the other workflow groups run from broader trigger profiles. There tends to be 3 ubiquitous permission combinations that show up in certain workflow types, indicating the most common access needs.\\
 \\
 \begin{figure}[htb]
     \centering
@@ -337,7 +361,7 @@ For any given workflow snap shot assigned to any given cluster the GitHub tends 
     \label{fig:design}
 \end{figure}\\
 \\
-Instructions overwhelmingly show that modification actions are emphasized the most. The results also show a strong event based structure, given that the front-matters declare triggers 99.7\% of time and the bodies mentioned a condition 88.7\% of the time. Many workflows mention the same Open-spec and agent-skill files, suggesting that those workflows are relying on a shared set of instructions. Modifications tends to be the most prominent intention with developers in this description \\
+Overwhelmingly, the results show that modification actions are emphasized the most and conditions the second most. The front-matters declare those types of triggers 99.7\% of time and the bodies mentioned a condition 88.7\% of the time. Many of the workflows mention the same source and specification markdown files, indicating that those workflows are relying on a shared set of instructions. Modifications tends to be the most prominent intention with developers in this description \\
 \\
 \begin{figure}[htb]
     \centering
@@ -470,7 +494,8 @@ The main findings of this section come from the analysis of 2,216 transitions be
 $<$re-write$>$
 }
 
-============================================================================
+===========================================
+%% ------------------------------------------------------
 \section{Discussion}
 \label{sec:discussion}
 
@@ -502,7 +527,11 @@ $<$re-write$>$
 % 2. relate it to prior literature or expectations;
 % 3. explain the plausible meaning;
 % 4. make clear when an explanation is only a hypothesis.
+\subsubsection{Question A Interpretation}
+We discovered that workflows are clustered by purpose, with a few common permission sets and shared source files. The expectations were that there was not any dedicated structure yet for organizing content, and that there was a lot of variation in how context was provided. Our findings of shared instruction files is in contrast to these expectations, showing that there is overlap while not fully explaining why it happens. So the question becomes, is the reuse of files in workflows due to templating, copy-paste, or maybe something else? \\
 
+\subsubsection{Question B Interpretation}
+WE found that 62.1\% of all flags were raised due to vagueness, meanwhile in a distant second only 6.9\% of flags came from "too short" descriptions. Original expectations were that specificity would be important in instructions and context, but our findings contrast that showing how simple instructions that just work are a priority. Vagueness may be a cheap price to pay to authors, as simply ensuring things are functioning and that work can be done may be much more important to authors than taking the time to specific. Potentially measuring author intent could be important to better understanding the high percentage of vagueness.
 
 \subsection{Implications}
 
@@ -520,7 +549,11 @@ $<$re-write$>$
 % finding -$>$ why it matters -$>$ concrete implication.
 %
 % Avoid generic statements such as "developers should be aware."
+\subsubsection{Question A Implications}
+Our findings showed that workflows clustered by purpose, with many of them utilizing the same shared source files. This matters because it means that those shared source files could become a weakness where one poor instruction could potentially spread to many workflows. Given the risks involved with workflows using shared source files like this, it could become important for tool builders to incorporate ways for their tools to show which workflows are importing a given file and when so its easier to watch for errors.
 
+\subsubsection{Question B Implications}
+Vague wording accounted for 62.1\% of defect flags, compared to the 6.9\% for descriptions that were too short, so any checks involving length would likely miss the main problem. This is compounded by by how these workflows are edited, as the markdown body can be edited without recompilation, and compilation is the step that validates configuration. This means that there's a possibility that vagueness is more common because markdown bodies could be changed before they can be checked, so tool developers may have to add additional components to their tools to account for this.
 
 % Optional:
 %
@@ -535,7 +568,8 @@ $<$re-write$>$
 
 
 
-% ============================================================================
+%% ------------------------------------------------------
+
 \section{Threats to Validity}
 \label{sec:threats}
 
@@ -595,10 +629,12 @@ $<$re-write$>$
 \textbf{Conclusion validity.}
 
 
+%% ------------------------------------------------------
 \section{Ethical Considerations}
 \label{sec:ethics}
 
 
+%% ------------------------------------------------------
 \section{Replication Package}
 \label{sec:replication}
 \subsection{Question A}
@@ -637,6 +673,7 @@ Fourth, we compared how each workflow versions rank compares with the latest ran
 \\
 Fifth, we gather the counts of distinct lock file records that have a linked source version. This is to measure the source to workflow traceability in these repositories and enables us to see which repositories have little to no coverage.\\
 \\
+%% ------------------------------------------------------
 \section{Conclusion}
 \label{sec:conclusion}
 
@@ -670,4 +707,5 @@ Fifth, we gather the counts of distinct lock file records that have a linked sou
 \bibliographystyle{IEEEtranN}
 \bibliography{References}
 
+%% ------------------------------------------------------
 \end{document}
