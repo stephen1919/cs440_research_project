@@ -1,0 +1,17 @@
+# Python 3.10+
+# Compatible version ranges, inferred from notebook imports; not an exact environment lock.
+numpy>=1.26,<3
+pandas>=2.2,<3
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+PyYAML>=6.0,<7
+requests>=2.31,<3
+
+# pandas.read_parquet()
+pyarrow>=15,<24
+huggingface-hub>=0.25,<2
+fsspec>=2024.3
+
+# Running the .ipynb notebook
+jupyterlab>=4,<5
+ipykernel>=6,<8
